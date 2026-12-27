@@ -2,7 +2,7 @@
 
 Nativní desktopová aplikace pro objevování propojených znalostí. Hlavním vstupem má být stylizovaný interaktivní globus, ale stejně důležité jsou objekty, technologie, lidé, materiály a další entity.
 
-> **Aktuální stav:** fáze 0 — projektový základ. Desktop shell, globus a datové konektory jsou teprve plánované.
+> **Aktuální stav:** fáze 1 — desktop shell a interaktivní globus. Datové konektory a ostatní fáze jsou teprve plánované.
 
 ## Dokumenty
 
@@ -15,18 +15,19 @@ Nativní desktopová aplikace pro objevování propojených znalostí. Hlavním 
 ## Technický základ
 
 - Rust stable a Cargo workspace
-- budoucí desktop shell: GTK 4 + libadwaita
-- budoucí 3D globus: GtkGLArea + OpenGL
-- lokální data: SQLite + FTS5
+- desktop shell: GTK 4 + libadwaita
+- 3D globus: GtkGLArea + OpenGL
+- lokální geografická data: Natural Earth 110m GeoJSON
+- budoucí znalostní databáze: SQLite + FTS5
 - multimédia: GStreamer
 - primární distribuce: Flatpak; AppImage jako doplňková varianta
 
-Minimální verze GTK 4 a libadwaita se upřesní před fází 1 podle cílové vývojové distribuce.
+Vývoj je ověřen na GTK 4.24.2 a libadwaita 1.10.0. Pro GLArea je vyžadováno GTK 4.12 nebo novější a desktop OpenGL 3.3.
 
 ## Struktura
 
 ```text
-app/                 desktop application (phase 1)
+app/                 GTK desktop shell and OpenGL globe
 crates/ew-core/      domain logic without GTK dependencies
 data/                seed data, schemas and package manifests
 resources/           shaders, icons and textures
@@ -42,7 +43,15 @@ cargo test --workspace
 cargo run -p exploratory-world
 ```
 
-Momentálně spustitelná binárka pouze ověřuje workspace. GTK okno se doplní ve fázi 1.
+Aplikace zobrazuje lokální glóbus bez internetového připojení. Tažení otočí Zemi, kolečko mění zoom a kliknutí vybere stát v kontextovém panelu. Tlačítko **Resetovat pohled** vrátí výchozí nastavení.
+
+V prostředí, které mění `LD_LIBRARY_PATH` (například některé vývojové toolchainy), použij spouštěcí skript. Odstraní kolizi se systémovou Mesa knihovnou a spustí aplikaci na Waylandu i X11:
+
+```bash
+./scripts/run-desktop.sh
+```
+
+Geografická data: [Natural Earth 110m Admin 0 Countries](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson), public domain.
 
 ## Licence
 

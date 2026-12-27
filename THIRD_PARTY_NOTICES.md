@@ -4,7 +4,7 @@ Tento soubor bude doplňován při integraci jednotlivých závislostí a datov�
 
 | Zdroj nebo knihovna | Použití | Poznámka k licenci |
 |---|---|---|
-| Natural Earth | geografické hranice a reliéf | public domain; ověřit konkrétní datovou sadu |
+| Natural Earth 110m Admin 0 Countries | lokální polygony států pro globus | public domain; https://github.com/nvkelso/natural-earth-vector |
 | Wikidata | entity a identifikátory | respektovat podmínky služby a atribuci |
 | Wikipedia / MediaWiki | textový kontext | texty nejsou public domain; zachovat atribuci a licenci |
 | Wikimedia Commons | fotografie, audio a video | ověřit licenci a autora každého díla |

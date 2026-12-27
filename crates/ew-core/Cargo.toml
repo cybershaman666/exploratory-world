@@ -6,3 +6,5 @@ license.workspace = true
 publish = false
 
 [dependencies]
+geo = { version = "0.34", default-features = false, features = ["earcut"] }
+geojson = "1.0"

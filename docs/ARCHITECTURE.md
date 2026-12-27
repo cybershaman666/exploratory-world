@@ -28,8 +28,8 @@
 ## Aktuální workspace
 
 ```text
-app/                 budoucí GTK desktop shell
-crates/ew-core/      doménová logika bez UI závislostí
+app/                 GTK desktop shell, projekce a OpenGL renderer
+crates/ew-core/      geografická data a doménová logika bez UI závislostí
 ```
 
 Rozdělení do dalších crates má smysl až po ustálení hranic modulů. Pro MVP lze moduly ponechat v jednom workspace.
