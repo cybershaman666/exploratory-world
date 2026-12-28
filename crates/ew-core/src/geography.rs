@@ -12,6 +12,7 @@ pub struct Country {
     pub id: String,
     pub name: String,
     pub iso_a3: String,
+    pub geometry_json: String,
     pub polygons: Vec<CountryPolygon>,
 }
 
@@ -93,16 +94,26 @@ pub fn parse_countries(input: &str) -> Result<Vec<Country>, String> {
             .and_then(|value| value.as_str())
             .unwrap_or("")
             .to_string();
-        let id = if iso_a3.is_empty() || iso_a3 == "-99" {
-            name.clone()
-        } else {
+        let adm0_a3 = feature
+            .properties
+            .as_ref()
+            .and_then(|properties| properties.get("ADM0_A3"))
+            .and_then(|value| value.as_str())
+            .unwrap_or("")
+            .to_string();
+        let id = if !adm0_a3.is_empty() && adm0_a3 != "-99" {
+            adm0_a3
+        } else if !iso_a3.is_empty() && iso_a3 != "-99" {
             iso_a3.clone()
+        } else {
+            name.clone()
         };
 
         countries.push(Country {
             id,
             name,
             iso_a3,
+            geometry_json: geometry.to_string(),
             polygons: polygons.into_iter().map(polygon_from_geojson).collect(),
         });
     }
@@ -201,6 +212,7 @@ mod tests {
         let countries = load_countries().expect("bundled countries should parse");
         assert_eq!(countries.len(), 177);
         assert!(countries.iter().any(|country| country.name == "Czechia"));
+        assert!(countries.iter().any(|country| country.id == "FRA"));
         assert!(countries.iter().all(|country| !country.polygons.is_empty()));
     }
 

@@ -1,3 +1,5 @@
+use std::f32::consts::{PI, TAU};
+
 use ew_core::Country;
 use glam::{Mat3, Vec3};
 
@@ -18,15 +20,61 @@ impl Default for GlobeView {
     }
 }
 
+impl GlobeView {
+    pub fn interpolate(self, target: Self, factor: f32) -> Self {
+        let factor = factor.clamp(0.0, 1.0);
+        Self {
+            yaw: self.yaw + angle_delta(self.yaw, target.yaw) * factor,
+            pitch: self.pitch + (target.pitch - self.pitch) * factor,
+            zoom: if self.zoom > 0.0 && target.zoom > 0.0 {
+                (self.zoom.ln() + (target.zoom.ln() - self.zoom.ln()) * factor).exp()
+            } else {
+                self.zoom + (target.zoom - self.zoom) * factor
+            },
+        }
+    }
+
+    pub fn is_close_to(self, target: Self) -> bool {
+        angle_delta(self.yaw, target.yaw).abs() < 0.001
+            && (self.pitch - target.pitch).abs() < 0.001
+            && (self.zoom - target.zoom).abs() < 0.001
+    }
+}
+
+/// Creates a view which puts the supplied location in the center of the globe.
+pub fn view_for_location(lon: f64, lat: f64, zoom: f32) -> GlobeView {
+    GlobeView {
+        yaw: normalize_angle(-(lon.to_radians() as f32)),
+        pitch: lat.clamp(-85.0, 85.0).to_radians() as f32,
+        zoom,
+    }
+}
+
+fn normalize_angle(angle: f32) -> f32 {
+    (angle + PI).rem_euclid(TAU) - PI
+}
+
+fn angle_delta(from: f32, to: f32) -> f32 {
+    normalize_angle(to - from)
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct GlobeMarker {
+    pub entity_id: String,
+    pub title: String,
+    pub latitude: f64,
+    pub longitude: f64,
+}
+
 /// Country geometry converted from longitude/latitude to unit-sphere vectors.
 pub struct GlobeModel {
     pub countries: Vec<Country>,
     pub render_countries: Vec<RenderCountry>,
     pub grid: Vec<Vec<Vec3>>,
+    pub markers: Vec<GlobeMarker>,
 }
 
 pub struct RenderCountry {
-    pub triangles: Vec<[Vec3; 3]>,
     pub rings: Vec<Vec<Vec3>>,
 }
 
@@ -35,17 +83,6 @@ impl GlobeModel {
         let render_countries = countries
             .iter()
             .map(|country| RenderCountry {
-                triangles: country
-                    .polygons
-                    .iter()
-                    .flat_map(|polygon| {
-                        polygon
-                            .triangles
-                            .iter()
-                            .map(|triangle| triangle.map(lat_lon_to_vec3))
-                            .collect::<Vec<_>>()
-                    })
-                    .collect(),
                 rings: country
                     .polygons
                     .iter()
@@ -64,8 +101,34 @@ impl GlobeModel {
             countries,
             render_countries,
             grid: make_grid(),
+            markers: Vec::new(),
         }
     }
+
+    pub fn country_center(&self, index: usize) -> Option<(f64, f64)> {
+        let ring = self
+            .render_countries
+            .get(index)?
+            .rings
+            .iter()
+            .max_by_key(|ring| ring.len())?;
+        if ring.is_empty() {
+            return None;
+        }
+        let mut center = Vec3::ZERO;
+        for point in ring {
+            center += *point;
+        }
+        if center.length_squared() < f32::EPSILON {
+            return ring.first().map(|point| vec3_to_lat_lon(*point));
+        }
+        Some(vec3_to_lat_lon((center / ring.len() as f32).normalize()))
+    }
+}
+
+/// Converts logarithmic zoom into a radius with finer control near the surface.
+pub fn zoom_to_radius(zoom: f32) -> f32 {
+    zoom.max(0.05).powf(0.62)
 }
 
 /// Orthographic projection of the unit sphere into GTK pixel coordinates.
@@ -82,7 +145,7 @@ impl Projector {
         Self {
             rotation: Mat3::from_rotation_x(view.pitch) * Mat3::from_rotation_y(view.yaw),
             center: [width * 0.5, height * 0.5],
-            radius: width.min(height) * 0.42 * view.zoom,
+            radius: width.min(height) * 0.42 * zoom_to_radius(view.zoom),
         }
     }
 
@@ -96,6 +159,10 @@ impl Projector {
 
     pub fn view_point(&self, point: Vec3) -> Vec3 {
         self.rotation * point
+    }
+
+    pub fn object_point(&self, view_point: Vec3) -> Vec3 {
+        self.rotation.transpose() * view_point
     }
 
     /// Projects an already rotated point. The y axis points down in GTK.
@@ -133,24 +200,6 @@ pub fn clip_segment_to_front(start: Vec3, end: Vec3) -> Option<(Vec3, Vec3)> {
         (true, false) => Some((start, horizon_intersection(start, end))),
         (false, true) => Some((horizon_intersection(start, end), end)),
     }
-}
-
-/// Clips a view-space triangle against the visible hemisphere.
-pub fn clip_triangle_to_front(triangle: [Vec3; 3]) -> Vec<Vec3> {
-    let mut result = Vec::with_capacity(4);
-    for index in 0..triangle.len() {
-        let current = triangle[index];
-        let next = triangle[(index + 1) % triangle.len()];
-        let current_inside = current.z >= 0.0;
-        let next_inside = next.z >= 0.0;
-        if current_inside {
-            result.push(current);
-        }
-        if current_inside != next_inside {
-            result.push(horizon_intersection(current, next));
-        }
-    }
-    result
 }
 
 pub fn lat_lon_to_vec3(point: [f64; 2]) -> Vec3 {
@@ -214,6 +263,46 @@ mod tests {
         let (lon, lat) = projector.unproject(screen[0], screen[1]).unwrap();
         assert!((lon - 15.0).abs() < 0.001);
         assert!((lat - 50.0).abs() < 0.001);
+    }
+
+    #[test]
+    fn focused_location_is_centered() {
+        let lon = 15.0;
+        let lat = 50.0;
+        let view = view_for_location(lon, lat, 1.0);
+        let projector = Projector::new(view, 800.0, 600.0);
+        let view_point = projector.view_point(lat_lon_to_vec3([lon, lat]));
+        assert!(view_point.x.abs() < 0.001);
+        assert!(view_point.y.abs() < 0.001);
+        assert!((view_point.z - 1.0).abs() < 0.001);
+    }
+
+    #[test]
+    fn view_interpolation_moves_toward_the_target() {
+        let start = GlobeView::default();
+        let target = GlobeView {
+            yaw: 1.0,
+            pitch: 0.5,
+            zoom: 2.0,
+        };
+        let next = start.interpolate(target, 0.25);
+        assert!(next.yaw > start.yaw && next.yaw < target.yaw);
+        assert!(!next.is_close_to(target));
+        assert!(next.interpolate(target, 1.0).is_close_to(target));
+    }
+
+    #[test]
+    fn zoom_is_logarithmic_and_softens_near_the_surface() {
+        let start = GlobeView::default();
+        let target = GlobeView {
+            yaw: 0.0,
+            pitch: 0.0,
+            zoom: 16.0,
+        };
+        let halfway = start.interpolate(target, 0.5);
+        assert!((halfway.zoom - 4.0).abs() < 0.001);
+        assert!(zoom_to_radius(16.0) < 16.0);
+        assert!(zoom_to_radius(4.0) > zoom_to_radius(1.0));
     }
 
     #[test]

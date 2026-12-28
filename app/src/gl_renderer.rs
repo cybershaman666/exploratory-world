@@ -3,30 +3,48 @@ use std::ffi::{c_void, CString};
 use glam::Vec3;
 use glow::HasContext;
 
-use crate::globe::{
-    clip_segment_to_front, clip_triangle_to_front, GlobeModel, GlobeView, Projector,
-};
+use crate::globe::{clip_segment_to_front, lat_lon_to_vec3, GlobeModel, GlobeView, Projector};
+
+const EARTH_TEXTURE_BYTES: &[u8] = include_bytes!("../../resources/textures/earth.png");
 
 const VERTEX_SHADER: &str = r#"#version 330 core
 layout(location = 0) in vec2 position;
 layout(location = 1) in vec4 color;
+layout(location = 2) in vec2 uv;
+layout(location = 3) in vec2 light;
 uniform vec2 viewport;
 out vec4 vertex_color;
+out vec2 vertex_uv;
+out vec2 vertex_light;
 
 void main() {
     vec2 zero_to_one = position / viewport;
     vec2 clip = zero_to_one * 2.0 - 1.0;
     gl_Position = vec4(clip.x, -clip.y, 0.0, 1.0);
     vertex_color = color;
+    vertex_uv = uv;
+    vertex_light = light;
 }
 "#;
 
 const FRAGMENT_SHADER: &str = r#"#version 330 core
 in vec4 vertex_color;
+in vec2 vertex_uv;
+in vec2 vertex_light;
+uniform sampler2D earth_texture;
+uniform int textured;
 out vec4 fragment_color;
 
 void main() {
-    fragment_color = vertex_color;
+    if (textured == 1) {
+        vec3 base = texture(earth_texture, vertex_uv).rgb;
+        float diffuse = clamp(vertex_light.x, 0.0, 1.0);
+        float specular = vertex_light.y;
+        vec3 color = base * (0.70 + 0.30 * diffuse) + vec3(specular);
+        fragment_color = vec4(color, 1.0);
+    } else {
+        fragment_color = vertex_color;
+    }
 }
 "#;
 
@@ -35,11 +53,27 @@ void main() {
 struct Vertex {
     position: [f32; 2],
     color: [f32; 4],
+    uv: [f32; 2],
+    light: [f32; 2],
 }
 
 impl Vertex {
     fn new(position: [f32; 2], color: [f32; 4]) -> Self {
-        Self { position, color }
+        Self {
+            position,
+            color,
+            uv: [0.0, 0.0],
+            light: [1.0, 0.0],
+        }
+    }
+
+    fn textured(position: [f32; 2], uv: [f32; 2], diffuse: f32, specular: f32) -> Self {
+        Self {
+            position,
+            color: [1.0, 1.0, 1.0, 1.0],
+            uv,
+            light: [diffuse, specular],
+        }
     }
 }
 
@@ -123,7 +157,10 @@ pub struct GlRenderer {
     program: glow::Program,
     vertex_array: glow::VertexArray,
     buffer: glow::Buffer,
+    texture: glow::Texture,
     viewport_location: Option<glow::UniformLocation>,
+    texture_location: Option<glow::UniformLocation>,
+    textured_location: Option<glow::UniformLocation>,
 }
 
 impl GlRenderer {
@@ -156,8 +193,50 @@ impl GlRenderer {
             gl.vertex_attrib_pointer_f32(0, 2, glow::FLOAT, false, stride, 0);
             gl.enable_vertex_attrib_array(1);
             gl.vertex_attrib_pointer_f32(1, 4, glow::FLOAT, false, stride, 8);
+            gl.enable_vertex_attrib_array(2);
+            gl.vertex_attrib_pointer_f32(2, 2, glow::FLOAT, false, stride, 24);
+            gl.enable_vertex_attrib_array(3);
+            gl.vertex_attrib_pointer_f32(3, 2, glow::FLOAT, false, stride, 32);
         }
         let viewport_location = unsafe { gl.get_uniform_location(program, "viewport") };
+        let texture_location = unsafe { gl.get_uniform_location(program, "earth_texture") };
+        let textured_location = unsafe { gl.get_uniform_location(program, "textured") };
+        let texture = unsafe {
+            let texture = gl.create_texture()?;
+            gl.bind_texture(glow::TEXTURE_2D, Some(texture));
+            gl.tex_parameter_i32(glow::TEXTURE_2D, glow::TEXTURE_WRAP_S, glow::REPEAT as i32);
+            gl.tex_parameter_i32(
+                glow::TEXTURE_2D,
+                glow::TEXTURE_WRAP_T,
+                glow::CLAMP_TO_EDGE as i32,
+            );
+            gl.tex_parameter_i32(
+                glow::TEXTURE_2D,
+                glow::TEXTURE_MIN_FILTER,
+                glow::LINEAR_MIPMAP_LINEAR as i32,
+            );
+            gl.tex_parameter_i32(
+                glow::TEXTURE_2D,
+                glow::TEXTURE_MAG_FILTER,
+                glow::LINEAR as i32,
+            );
+            let rgba = image::load_from_memory(EARTH_TEXTURE_BYTES)
+                .map_err(|error| format!("could not decode Earth texture: {error}"))?
+                .to_rgba8();
+            gl.tex_image_2d(
+                glow::TEXTURE_2D,
+                0,
+                glow::RGB8 as i32,
+                rgba.width() as i32,
+                rgba.height() as i32,
+                0,
+                glow::RGBA,
+                glow::UNSIGNED_BYTE,
+                glow::PixelUnpackData::Slice(Some(rgba.as_raw().as_slice())),
+            );
+            gl.generate_mipmap(glow::TEXTURE_2D);
+            texture
+        };
 
         Ok(Self {
             _loader: loader,
@@ -165,7 +244,10 @@ impl GlRenderer {
             program,
             vertex_array,
             buffer,
+            texture,
             viewport_location,
+            texture_location,
+            textured_location,
         })
     }
 
@@ -191,23 +273,31 @@ impl GlRenderer {
                 .blend_func(glow::SRC_ALPHA, glow::ONE_MINUS_SRC_ALPHA);
             self.gl.disable(glow::DEPTH_TEST);
 
+            self.gl.uniform_1_i32(self.textured_location.as_ref(), 0);
+            self.draw(glow::TRIANGLES, &atmosphere_vertices(&projector));
+            self.gl.active_texture(glow::TEXTURE0);
+            self.gl.bind_texture(glow::TEXTURE_2D, Some(self.texture));
+            self.gl.uniform_1_i32(self.texture_location.as_ref(), 0);
+            self.gl.uniform_1_i32(self.textured_location.as_ref(), 1);
             self.draw(glow::TRIANGLES, &sphere_vertices(&projector));
-            self.gl.line_width(1.0);
+            self.gl.uniform_1_i32(self.textured_location.as_ref(), 0);
+            self.gl.line_width(0.8);
             self.draw(glow::LINE_LOOP, &sphere_outline(&projector));
+            self.gl.line_width(0.45);
             self.draw(glow::LINES, &grid_vertices(model, &projector));
-            self.draw(
-                glow::TRIANGLES,
-                &country_fill_vertices(model, &projector, selected),
-            );
-            self.draw(
-                glow::LINES,
-                &country_border_vertices(model, &projector, selected, false),
-            );
-            self.gl.line_width(2.0);
+            if view.zoom >= 1.5 {
+                self.gl.line_width(0.55);
+                self.draw(
+                    glow::LINES,
+                    &country_border_vertices(model, &projector, selected, false),
+                );
+            }
+            self.gl.line_width(1.4);
             self.draw(
                 glow::LINES,
                 &country_border_vertices(model, &projector, selected, true),
             );
+            self.draw(glow::TRIANGLES, &marker_vertices(model, &projector));
         }
     }
 
@@ -244,28 +334,83 @@ unsafe fn compile_shader(
     Ok(shader)
 }
 
-fn sphere_vertices(projector: &Projector) -> Vec<Vertex> {
+fn atmosphere_vertices(projector: &Projector) -> Vec<Vertex> {
     let center = projector.center();
     let radius = projector.radius();
     let segments = 128;
-    let mut vertices = Vec::with_capacity(segments * 3);
-    let center_color = [0.10, 0.24, 0.31, 1.0];
+    let mut vertices = Vec::with_capacity(segments * 6);
+    let inner_color = [0.12, 0.32, 0.48, 0.13];
+    let outer_color = [0.04, 0.14, 0.28, 0.0];
     for segment in 0..segments {
         let angle_a = segment as f32 / segments as f32 * std::f32::consts::TAU;
         let angle_b = (segment + 1) as f32 / segments as f32 * std::f32::consts::TAU;
-        let point_a = [
-            center[0] + radius * angle_a.cos(),
-            center[1] + radius * angle_a.sin(),
-        ];
-        let point_b = [
-            center[0] + radius * angle_b.cos(),
-            center[1] + radius * angle_b.sin(),
-        ];
-        vertices.push(Vertex::new(center, center_color));
-        vertices.push(Vertex::new(point_a, ocean_color(angle_a)));
-        vertices.push(Vertex::new(point_b, ocean_color(angle_b)));
+        let inner_a = disk_point(center, radius, 1.0, angle_a);
+        let inner_b = disk_point(center, radius, 1.0, angle_b);
+        let outer_a = disk_point(center, radius, 1.09, angle_a);
+        let outer_b = disk_point(center, radius, 1.09, angle_b);
+        for (position, color) in [
+            (inner_a, inner_color),
+            (outer_a, outer_color),
+            (outer_b, outer_color),
+            (inner_a, inner_color),
+            (outer_b, outer_color),
+            (inner_b, inner_color),
+        ] {
+            vertices.push(Vertex::new(position, color));
+        }
     }
     vertices
+}
+
+fn sphere_vertices(projector: &Projector) -> Vec<Vertex> {
+    let center = projector.center();
+    let radius = projector.radius();
+    let rings = 48;
+    let segments = 128;
+    let mut vertices = Vec::with_capacity(rings * segments * 6);
+    for ring in 0..rings {
+        let inner = ring as f32 / rings as f32;
+        let outer = (ring + 1) as f32 / rings as f32;
+        for segment in 0..segments {
+            let angle_a = segment as f32 / segments as f32 * std::f32::consts::TAU;
+            let angle_b = (segment + 1) as f32 / segments as f32 * std::f32::consts::TAU;
+            let inner_a = disk_point(center, radius, inner, angle_a);
+            let inner_b = disk_point(center, radius, inner, angle_b);
+            let outer_a = disk_point(center, radius, outer, angle_a);
+            let outer_b = disk_point(center, radius, outer, angle_b);
+            for position in [inner_a, outer_a, outer_b, inner_a, outer_b, inner_b] {
+                vertices.push(textured_disk_vertex(projector, position));
+            }
+        }
+    }
+    vertices
+}
+
+fn disk_point(center: [f32; 2], radius: f32, distance: f32, angle: f32) -> [f32; 2] {
+    [
+        center[0] + radius * distance * angle.cos(),
+        center[1] + radius * distance * angle.sin(),
+    ]
+}
+
+fn textured_disk_vertex(projector: &Projector, position: [f32; 2]) -> Vertex {
+    let center = projector.center();
+    let radius = projector.radius();
+    let x = (position[0] - center[0]) / radius;
+    let y = (position[1] - center[1]) / radius;
+    let z = (1.0 - (x * x + y * y).min(1.0)).sqrt();
+    let view_point = Vec3::new(x, -y, z).normalize();
+    let object_point = projector.object_point(view_point);
+    let longitude = object_point.x.atan2(object_point.z);
+    let latitude = object_point.y.clamp(-1.0, 1.0).asin();
+    let uv = [
+        longitude / std::f32::consts::TAU + 0.5,
+        0.5 - latitude / std::f32::consts::PI,
+    ];
+    let light_direction = Vec3::new(-0.45, 0.35, 0.82).normalize();
+    let diffuse = view_point.dot(light_direction).clamp(0.0, 1.0);
+    let specular = diffuse.powi(24) * 0.045;
+    Vertex::textured(position, uv, diffuse, specular)
 }
 
 fn sphere_outline(projector: &Projector) -> Vec<Vertex> {
@@ -279,56 +424,16 @@ fn sphere_outline(projector: &Projector) -> Vec<Vertex> {
                     center[0] + radius * angle.cos(),
                     center[1] + radius * angle.sin(),
                 ],
-                [0.20, 0.42, 0.50, 0.45],
+                [0.18, 0.36, 0.46, 0.28],
             )
         })
         .collect()
 }
 
-fn ocean_color(angle: f32) -> [f32; 4] {
-    let light = 0.5 + 0.5 * (angle - 2.3).cos();
-    [
-        0.025 + 0.035 * light,
-        0.075 + 0.085 * light,
-        0.13 + 0.11 * light,
-        1.0,
-    ]
-}
-
 fn grid_vertices(model: &GlobeModel, projector: &Projector) -> Vec<Vertex> {
     let mut vertices = Vec::new();
     for line in &model.grid {
-        append_clipped_lines(&mut vertices, line, projector, [0.32, 0.52, 0.58, 0.16]);
-    }
-    vertices
-}
-
-fn country_fill_vertices(
-    model: &GlobeModel,
-    projector: &Projector,
-    selected: Option<usize>,
-) -> Vec<Vertex> {
-    let mut vertices = Vec::new();
-    for (index, country) in model.render_countries.iter().enumerate() {
-        let color = if selected == Some(index) {
-            [0.82, 0.57, 0.25, 1.0]
-        } else if index % 3 == 0 {
-            [0.40, 0.51, 0.34, 1.0]
-        } else {
-            [0.35, 0.47, 0.31, 1.0]
-        };
-        for triangle in &country.triangles {
-            let view_triangle = triangle.map(|point| projector.view_point(point));
-            let clipped = clip_triangle_to_front(view_triangle);
-            if clipped.len() < 3 {
-                continue;
-            }
-            for index in 1..clipped.len() - 1 {
-                for point in [clipped[0], clipped[index], clipped[index + 1]] {
-                    vertices.push(Vertex::new(projector.project_view(point), color));
-                }
-            }
-        }
+        append_clipped_lines(&mut vertices, line, projector, [0.32, 0.52, 0.58, 0.035]);
     }
     vertices
 }
@@ -345,12 +450,43 @@ fn country_border_vertices(
             continue;
         }
         let color = if selected == Some(index) {
-            [0.98, 0.72, 0.32, 1.0]
+            [0.95, 0.68, 0.30, 0.95]
         } else {
-            [0.12, 0.20, 0.17, 0.85]
+            [0.10, 0.16, 0.14, 0.20]
         };
         for ring in &country.rings {
             append_clipped_lines(&mut vertices, ring, projector, color);
+        }
+    }
+    vertices
+}
+
+fn marker_vertices(model: &GlobeModel, projector: &Projector) -> Vec<Vertex> {
+    let mut vertices = Vec::new();
+    for marker in &model.markers {
+        let view_point = projector.view_point(lat_lon_to_vec3([marker.longitude, marker.latitude]));
+        if view_point.z <= 0.05 {
+            continue;
+        }
+        let center = projector.project_view(view_point);
+        for (radius, color) in [
+            (12.0, [0.95, 0.68, 0.30, 0.22]),
+            (7.0, [0.95, 0.68, 0.30, 0.98]),
+        ] {
+            for segment in 0..24 {
+                let angle_a = segment as f32 / 24.0 * std::f32::consts::TAU;
+                let angle_b = (segment + 1) as f32 / 24.0 * std::f32::consts::TAU;
+                vertices.push(Vertex::new(center, color));
+                for angle in [angle_a, angle_b] {
+                    vertices.push(Vertex::new(
+                        [
+                            center[0] + radius * angle.cos(),
+                            center[1] + radius * angle.sin(),
+                        ],
+                        color,
+                    ));
+                }
+            }
         }
     }
     vertices

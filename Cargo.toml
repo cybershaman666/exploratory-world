@@ -1,5 +1,5 @@
 [workspace]
-members = ["app", "crates/ew-core"]
+members = ["app", "crates/ew-core", "crates/ew-storage"]
 resolver = "2"
 
 [workspace.package]
@@ -9,3 +9,4 @@ license = "GPL-3.0-or-later"
 
 [workspace.dependencies]
 ew-core = { path = "crates/ew-core" }
+ew-storage = { path = "crates/ew-storage" }

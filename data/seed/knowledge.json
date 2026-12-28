@@ -1,0 +1,1592 @@
+{
+  "entity_types": [
+    {
+      "id": "place",
+      "parent_id": null,
+      "label": "Místo"
+    },
+    {
+      "id": "object",
+      "parent_id": null,
+      "label": "Objekt"
+    },
+    {
+      "id": "vehicle",
+      "parent_id": "object",
+      "label": "Vozidlo"
+    },
+    {
+      "id": "building",
+      "parent_id": "object",
+      "label": "Stavba"
+    },
+    {
+      "id": "infrastructure",
+      "parent_id": "object",
+      "label": "Infrastruktura"
+    },
+    {
+      "id": "technology",
+      "parent_id": null,
+      "label": "Technologie"
+    },
+    {
+      "id": "material",
+      "parent_id": null,
+      "label": "Materiál"
+    },
+    {
+      "id": "person",
+      "parent_id": null,
+      "label": "Osoba"
+    },
+    {
+      "id": "organization",
+      "parent_id": null,
+      "label": "Organizace"
+    },
+    {
+      "id": "event",
+      "parent_id": null,
+      "label": "Událost"
+    },
+    {
+      "id": "natural_feature",
+      "parent_id": "place",
+      "label": "Přírodní útvar"
+    },
+    {
+      "id": "ecosystem",
+      "parent_id": "place",
+      "label": "Ekosystém"
+    },
+    {
+      "id": "species",
+      "parent_id": null,
+      "label": "Druh"
+    },
+    {
+      "id": "heritage",
+      "parent_id": "object",
+      "label": "Historická památka"
+    }
+  ],
+  "entities": [
+    {
+      "id": "place-paris",
+      "type_id": "place",
+      "label": "Paříž",
+      "description": "Hlavní město Francie.",
+      "identifiers": {
+        "wikipedia": "Paris"
+      },
+      "source": {
+        "id": "wiki-paris",
+        "title": "Paris",
+        "url": "https://en.wikipedia.org/wiki/Paris",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "place-prague",
+      "type_id": "place",
+      "label": "Praha",
+      "description": "Hlavní město Česka.",
+      "identifiers": {
+        "wikipedia": "Prague"
+      },
+      "source": {
+        "id": "wiki-prague",
+        "title": "Prague",
+        "url": "https://en.wikipedia.org/wiki/Prague",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "place-belfast",
+      "type_id": "place",
+      "label": "Belfast",
+      "description": "Hlavní město Severního Irska.",
+      "identifiers": {
+        "wikipedia": "Belfast"
+      },
+      "source": {
+        "id": "wiki-belfast",
+        "title": "Belfast",
+        "url": "https://en.wikipedia.org/wiki/Belfast",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "place-dumbarton",
+      "type_id": "place",
+      "label": "Dumbarton",
+      "description": "Město ve Skotsku.",
+      "identifiers": {
+        "wikipedia": "Dumbarton"
+      },
+      "source": {
+        "id": "wiki-dumbarton",
+        "title": "Dumbarton",
+        "url": "https://en.wikipedia.org/wiki/Dumbarton",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "place-dubai",
+      "type_id": "place",
+      "label": "Dubaj",
+      "description": "Město ve Spojených arabských emirátech.",
+      "identifiers": {
+        "wikipedia": "Dubai"
+      },
+      "source": {
+        "id": "wiki-dubai",
+        "title": "Dubai",
+        "url": "https://en.wikipedia.org/wiki/Dubai",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "place-wiltshire",
+      "type_id": "place",
+      "label": "Wiltshire",
+      "description": "Hrabství v Anglii.",
+      "identifiers": {
+        "wikipedia": "Wiltshire"
+      },
+      "source": {
+        "id": "wiki-wiltshire",
+        "title": "Wiltshire",
+        "url": "https://en.wikipedia.org/wiki/Wiltshire",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "place-giza",
+      "type_id": "place",
+      "label": "Gíza",
+      "description": "Město v Egyptě známé pyramidou.",
+      "identifiers": {
+        "wikipedia": "Giza"
+      },
+      "source": {
+        "id": "wiki-giza",
+        "title": "Giza",
+        "url": "https://en.wikipedia.org/wiki/Giza",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "place-atlantic",
+      "type_id": "place",
+      "label": "Atlantský oceán",
+      "description": "Atlantický oceán.",
+      "identifiers": {
+        "wikipedia": "Atlantic_Ocean"
+      },
+      "source": {
+        "id": "wiki-atlantic-ocean",
+        "title": "Atlantic Ocean",
+        "url": "https://en.wikipedia.org/wiki/Atlantic_Ocean",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "vehicle-titanic",
+      "type_id": "vehicle",
+      "label": "RMS Titanic",
+      "description": "Britský osobní parník, který se potopil 15. dubna 1912.",
+      "identifiers": {
+        "wikipedia": "RMS_Titanic"
+      },
+      "source": {
+        "id": "wiki-rms-titanic",
+        "title": "RMS Titanic",
+        "url": "https://en.wikipedia.org/wiki/RMS_Titanic",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "org-harland-wolff",
+      "type_id": "organization",
+      "label": "Harland and Wolff",
+      "description": "Loděnice se sídlem v Belfastu.",
+      "identifiers": {
+        "wikipedia": "Harland_and_Wolff"
+      },
+      "source": {
+        "id": "wiki-harland-and-wolff",
+        "title": "Harland and Wolff",
+        "url": "https://en.wikipedia.org/wiki/Harland_and_Wolff",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "vehicle-cutty-sark",
+      "type_id": "vehicle",
+      "label": "Cutty Sark",
+      "description": "Britská čajová klipr postavená v 19. století.",
+      "identifiers": {
+        "wikipedia": "Cutty_Sark"
+      },
+      "source": {
+        "id": "wiki-cutty-sark",
+        "title": "Cutty Sark",
+        "url": "https://en.wikipedia.org/wiki/Cutty_Sark",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "vehicle-great-eastern",
+      "type_id": "vehicle",
+      "label": "SS Great Eastern",
+      "description": "Osobní parník navržený Isambardem Kingdomem Brunellem.",
+      "identifiers": {
+        "wikipedia": "SS_Great_Eastern"
+      },
+      "source": {
+        "id": "wiki-ss-great-eastern",
+        "title": "SS Great Eastern",
+        "url": "https://en.wikipedia.org/wiki/SS_Great_Eastern",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "person-brunel",
+      "type_id": "person",
+      "label": "Isambard Kingdom Brunel",
+      "description": "Britský inženýr a konstruktér 19. století.",
+      "identifiers": {
+        "wikipedia": "Isambard_Kingdom_Brunel"
+      },
+      "source": {
+        "id": "wiki-isambard-kingdom-brunel",
+        "title": "Isambard Kingdom Brunel",
+        "url": "https://en.wikipedia.org/wiki/Isambard_Kingdom_Brunel",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "vehicle-concorde",
+      "type_id": "vehicle",
+      "label": "Concorde",
+      "description": "Nadzvukový dopravní letoun používaný v komerčním provozu.",
+      "identifiers": {
+        "wikipedia": "Concorde"
+      },
+      "source": {
+        "id": "wiki-concorde",
+        "title": "Concorde",
+        "url": "https://en.wikipedia.org/wiki/Concorde",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "tech-olympus-593",
+      "type_id": "technology",
+      "label": "Olympus 593",
+      "description": "Turborzadový motor používaný u Concordu.",
+      "identifiers": {
+        "wikipedia": "Rolls-Royce_Olympus"
+      },
+      "source": {
+        "id": "wiki-rolls-royce-olympus",
+        "title": "Rolls-Royce Olympus",
+        "url": "https://en.wikipedia.org/wiki/Rolls-Royce_Olympus",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "vehicle-shinkansen",
+      "type_id": "vehicle",
+      "label": "Shinkansen",
+      "description": "Japonský systém vysokorychlostní železniční dopravy.",
+      "identifiers": {
+        "wikipedia": "Shinkansen"
+      },
+      "source": {
+        "id": "wiki-shinkansen",
+        "title": "Shinkansen",
+        "url": "https://en.wikipedia.org/wiki/Shinkansen",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "tech-electric-rail",
+      "type_id": "technology",
+      "label": "Elektrická železniční doprava",
+      "description": "Železniční doprava využívající elektrický pohon.",
+      "identifiers": {
+        "wikipedia": "Electric_train"
+      },
+      "source": {
+        "id": "wiki-electric-train",
+        "title": "Electric train",
+        "url": "https://en.wikipedia.org/wiki/Electric_train",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "building-eiffel",
+      "type_id": "building",
+      "label": "Eiffelova věž",
+      "description": "Ocelová věž v Paříži dokončená v roce 1889.",
+      "identifiers": {
+        "wikipedia": "Eiffel_Tower"
+      },
+      "source": {
+        "id": "wiki-eiffel-tower",
+        "title": "Eiffel Tower",
+        "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "infrastructure-charles-bridge",
+      "type_id": "infrastructure",
+      "label": "Karlův most",
+      "description": "Historický kamenný most v Praze.",
+      "identifiers": {
+        "wikipedia": "Charles_Bridge"
+      },
+      "source": {
+        "id": "wiki-charles-bridge",
+        "title": "Charles Bridge",
+        "url": "https://en.wikipedia.org/wiki/Charles_Bridge",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "material-stone",
+      "type_id": "material",
+      "label": "Kámen",
+      "description": "Přírodní stavební materiál.",
+      "identifiers": {
+        "wikipedia": "Charles_Bridge"
+      },
+      "source": {
+        "id": "wiki-charles-bridge",
+        "title": "Charles Bridge",
+        "url": "https://en.wikipedia.org/wiki/Charles_Bridge",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "building-burj",
+      "type_id": "building",
+      "label": "Burdž Chalífa",
+      "description": "Výšková budova v Dubaji.",
+      "identifiers": {
+        "wikipedia": "Burj_Khalifa"
+      },
+      "source": {
+        "id": "wiki-burj-khalifa",
+        "title": "Burj Khalifa",
+        "url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "org-som",
+      "type_id": "organization",
+      "label": "Skidmore, Owings & Merrill",
+      "description": "Architektonická a inženýrská kancelář.",
+      "identifiers": {
+        "wikipedia": "Skidmore,_Owings_%26_Merrill"
+      },
+      "source": {
+        "id": "wiki-som",
+        "title": "Skidmore, Owings & Merrill",
+        "url": "https://en.wikipedia.org/wiki/Skidmore,_Owings_%26_Merrill",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "natural-everest",
+      "type_id": "natural_feature",
+      "label": "Mount Everest",
+      "description": "Nejvyšší hora světa nad hladinou moře.",
+      "identifiers": {
+        "wikipedia": "Mount_Everest"
+      },
+      "source": {
+        "id": "wiki-mount-everest",
+        "title": "Mount Everest",
+        "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "natural-amazon",
+      "type_id": "ecosystem",
+      "label": "Amazonie",
+      "description": "Rozsáhlý deštný prales v Jižní Americe.",
+      "identifiers": {
+        "wikipedia": "Amazon_rainforest"
+      },
+      "source": {
+        "id": "wiki-amazon-rainforest",
+        "title": "Amazon rainforest",
+        "url": "https://en.wikipedia.org/wiki/Amazon_rainforest",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "species-jaguar",
+      "type_id": "species",
+      "label": "Jaguar",
+      "description": "Velká kočkovitá šelma žijící v Americe.",
+      "identifiers": {
+        "wikipedia": "Jaguar_(big_cat)"
+      },
+      "source": {
+        "id": "wiki-jaguar",
+        "title": "Jaguar (big cat)",
+        "url": "https://en.wikipedia.org/wiki/Jaguar_(big_cat)",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "heritage-stonehenge",
+      "type_id": "heritage",
+      "label": "Stonehenge",
+      "description": "Prehistorická kamenná památka v Anglii.",
+      "identifiers": {
+        "wikipedia": "Stonehenge"
+      },
+      "source": {
+        "id": "wiki-stonehenge",
+        "title": "Stonehenge",
+        "url": "https://en.wikipedia.org/wiki/Stonehenge",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "material-sarsen",
+      "type_id": "material",
+      "label": "Sarsen",
+      "description": "Druh pískovce používaný mimo jiné ve Stonehenge.",
+      "identifiers": {
+        "wikipedia": "Stonehenge"
+      },
+      "source": {
+        "id": "wiki-stonehenge",
+        "title": "Stonehenge",
+        "url": "https://en.wikipedia.org/wiki/Stonehenge",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "heritage-giza",
+      "type_id": "heritage",
+      "label": "Velká pyramida v Gíze",
+      "description": "Monumentální hrobka postavená pro Chufua v Gíze.",
+      "identifiers": {
+        "wikipedia": "Great_Pyramid_of_Giza"
+      },
+      "source": {
+        "id": "wiki-great-pyramid-of-giza",
+        "title": "Great Pyramid of Giza",
+        "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "material-limestone",
+      "type_id": "material",
+      "label": "Vápenec",
+      "description": "Sedimentární hornina používaná ve stavebnictví.",
+      "identifiers": {
+        "wikipedia": "Great_Pyramid_of_Giza"
+      },
+      "source": {
+        "id": "wiki-great-pyramid-of-giza",
+        "title": "Great Pyramid of Giza",
+        "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "person-khufu",
+      "type_id": "person",
+      "label": "Chufu",
+      "description": "Egyptský faraon z doby Staré říše.",
+      "identifiers": {
+        "wikipedia": "Khufu"
+      },
+      "source": {
+        "id": "wiki-khufu",
+        "title": "Khufu",
+        "url": "https://en.wikipedia.org/wiki/Khufu",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "tech-transistor",
+      "type_id": "technology",
+      "label": "Tranzistor",
+      "description": "Polovodičová součástka používaná k zesílení a spínání signálu.",
+      "identifiers": {
+        "wikipedia": "Transistor"
+      },
+      "source": {
+        "id": "wiki-transistor",
+        "title": "Transistor",
+        "url": "https://en.wikipedia.org/wiki/Transistor",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "person-bardeen",
+      "type_id": "person",
+      "label": "John Bardeen",
+      "description": "Americký fyzik spojený s vynálezem tranzistoru.",
+      "identifiers": {
+        "wikipedia": "John_Bardeen"
+      },
+      "source": {
+        "id": "wiki-john-bardeen",
+        "title": "John Bardeen",
+        "url": "https://en.wikipedia.org/wiki/John_Bardeen",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "person-brattain",
+      "type_id": "person",
+      "label": "Walter Brattain",
+      "description": "Americký fyzik spojený s vynálezem tranzistoru.",
+      "identifiers": {
+        "wikipedia": "Walter_H._Brattain"
+      },
+      "source": {
+        "id": "wiki-walter-h.-brattain",
+        "title": "Walter H. Brattain",
+        "url": "https://en.wikipedia.org/wiki/Walter_H._Brattain",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "person-shockley",
+      "type_id": "person",
+      "label": "William Shockley",
+      "description": "Americký fyzik spojený s vynálezem tranzistoru.",
+      "identifiers": {
+        "wikipedia": "William_Shockley"
+      },
+      "source": {
+        "id": "wiki-william-shockley",
+        "title": "William Shockley",
+        "url": "https://en.wikipedia.org/wiki/William_Shockley",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "vehicle-rv-investigator",
+      "type_id": "vehicle",
+      "label": "RV Investigator",
+      "description": "Australská výzkumná loď CSIRO. První kompletní příběh propojuje konstrukci, pohon a oficiální video.",
+      "identifiers": {
+        "csiro": "RV Investigator"
+      },
+      "source": {
+        "id": "csiro-rv-investigator-specs",
+        "title": "CSIRO — RV Investigator specifications",
+        "url": "https://www.csiro.au/en/about/facilities-collections/mnf/research-vessel-equipment-data/rv-investigator/specifications",
+        "license_id": "csiro-reference"
+      }
+    },
+    {
+      "id": "org-csiro",
+      "type_id": "organization",
+      "label": "CSIRO",
+      "description": "Australská vědecká organizace, která loď RV Investigator provozuje.",
+      "identifiers": {
+        "csiro": "Marine National Facility"
+      },
+      "source": {
+        "id": "csiro-rv-investigator-specs",
+        "title": "CSIRO — RV Investigator specifications",
+        "url": "https://www.csiro.au/en/about/facilities-collections/mnf/research-vessel-equipment-data/rv-investigator/specifications",
+        "license_id": "csiro-reference"
+      }
+    },
+    {
+      "id": "org-sembawang",
+      "type_id": "organization",
+      "label": "Sembawang Shipyard",
+      "description": "Loděnice v Singapuru, kde byla RV Investigator postavena.",
+      "identifiers": {},
+      "source": {
+        "id": "csiro-rv-investigator-specs",
+        "title": "CSIRO — RV Investigator specifications",
+        "url": "https://www.csiro.au/en/about/facilities-collections/mnf/research-vessel-equipment-data/rv-investigator/specifications",
+        "license_id": "csiro-reference"
+      }
+    },
+    {
+      "id": "place-singapore",
+      "type_id": "place",
+      "label": "Singapur",
+      "description": "Městský stát v jihovýchodní Asii.",
+      "identifiers": {
+        "wikipedia": "Singapore"
+      },
+      "source": {
+        "id": "wiki-singapore",
+        "title": "Singapore",
+        "url": "https://en.wikipedia.org/wiki/Singapore",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "place-pacific",
+      "type_id": "natural_feature",
+      "label": "Tichý oceán",
+      "description": "Největší oceán na Zemi. Ukázková poloha lodi zde slouží pouze k demonstraci navigace.",
+      "identifiers": {
+        "wikipedia": "Pacific_Ocean"
+      },
+      "source": {
+        "id": "wiki-pacific-ocean",
+        "title": "Pacific Ocean",
+        "url": "https://en.wikipedia.org/wiki/Pacific_Ocean",
+        "license_id": "wikipedia_cc_by_sa_4_0"
+      }
+    },
+    {
+      "id": "tech-diesel-electric",
+      "type_id": "technology",
+      "label": "Diesel-elektrický pohon",
+      "description": "Dieselové motory pohánějí generátory a vyrobená elektrická energie napájí pohonný systém lodi.",
+      "identifiers": {},
+      "source": {
+        "id": "csiro-rv-investigator-specs",
+        "title": "CSIRO — RV Investigator specifications",
+        "url": "https://www.csiro.au/en/about/facilities-collections/mnf/research-vessel-equipment-data/rv-investigator/specifications",
+        "license_id": "csiro-reference"
+      }
+    }
+  ],
+  "attributes": [
+    {
+      "entity_id": "vehicle-titanic",
+      "key": "length_m",
+      "value_text": "269.1",
+      "unit": "m",
+      "source_id": "wiki-rms-titanic",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "entity_id": "vehicle-concorde",
+      "key": "max_speed_mach",
+      "value_text": "2.04",
+      "unit": "Mach",
+      "source_id": "wiki-concorde",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "entity_id": "building-eiffel",
+      "key": "completed",
+      "value_text": "1889",
+      "unit": null,
+      "source_id": "wiki-eiffel-tower",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "entity_id": "vehicle-shinkansen",
+      "key": "gauge_mm",
+      "value_text": "1435",
+      "unit": "mm",
+      "source_id": "wiki-shinkansen",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "entity_id": "vehicle-rv-investigator",
+      "key": "length",
+      "value_text": "93.9",
+      "unit": "m",
+      "source_id": "csiro-rv-investigator-specs",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "official_source_pending"
+    },
+    {
+      "entity_id": "vehicle-rv-investigator",
+      "key": "displacement",
+      "value_text": "6082",
+      "unit": "t",
+      "source_id": "csiro-rv-investigator-specs",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "official_source_pending"
+    },
+    {
+      "entity_id": "vehicle-rv-investigator",
+      "key": "propulsion",
+      "value_text": "diesel-electric",
+      "unit": null,
+      "source_id": "csiro-rv-investigator-specs",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "official_source_pending"
+    },
+    {
+      "entity_id": "vehicle-rv-investigator",
+      "key": "diesel_engines",
+      "value_text": "3 × 9-cylinder MaK, 3000 kW",
+      "unit": null,
+      "source_id": "csiro-rv-investigator-specs",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "official_source_pending"
+    },
+    {
+      "entity_id": "vehicle-rv-investigator",
+      "key": "generator_voltage",
+      "value_text": "690",
+      "unit": "V AC",
+      "source_id": "csiro-rv-investigator-specs",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "official_source_pending"
+    },
+    {
+      "entity_id": "vehicle-rv-investigator",
+      "key": "propellers",
+      "value_text": "2 × fixed pitch",
+      "unit": null,
+      "source_id": "csiro-rv-investigator-specs",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "official_source_pending"
+    }
+  ],
+  "relations": [
+    {
+      "source_entity_id": "vehicle-titanic",
+      "predicate": "manufactured_by",
+      "target_entity_id": "org-harland-wolff",
+      "source_id": "wiki-rms-titanic",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "vehicle-titanic",
+      "predicate": "sank_in",
+      "target_entity_id": "place-atlantic",
+      "source_id": "wiki-rms-titanic",
+      "valid_from": "1912-04-15",
+      "valid_to": "1912-04-15",
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "org-harland-wolff",
+      "predicate": "located_in",
+      "target_entity_id": "place-belfast",
+      "source_id": "wiki-harland-and-wolff",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "vehicle-cutty-sark",
+      "predicate": "built_in",
+      "target_entity_id": "place-dumbarton",
+      "source_id": "wiki-cutty-sark",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "vehicle-great-eastern",
+      "predicate": "designed_by",
+      "target_entity_id": "person-brunel",
+      "source_id": "wiki-ss-great-eastern",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "vehicle-concorde",
+      "predicate": "powered_by",
+      "target_entity_id": "tech-olympus-593",
+      "source_id": "wiki-concorde",
+      "valid_from": "1969",
+      "valid_to": "2003",
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "vehicle-shinkansen",
+      "predicate": "uses_technology",
+      "target_entity_id": "tech-electric-rail",
+      "source_id": "wiki-shinkansen",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "building-eiffel",
+      "predicate": "located_in",
+      "target_entity_id": "place-paris",
+      "source_id": "wiki-eiffel-tower",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "infrastructure-charles-bridge",
+      "predicate": "located_in",
+      "target_entity_id": "place-prague",
+      "source_id": "wiki-charles-bridge",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "infrastructure-charles-bridge",
+      "predicate": "made_of",
+      "target_entity_id": "material-stone",
+      "source_id": "wiki-charles-bridge",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "building-burj",
+      "predicate": "located_in",
+      "target_entity_id": "place-dubai",
+      "source_id": "wiki-burj-khalifa",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "building-burj",
+      "predicate": "designed_by",
+      "target_entity_id": "org-som",
+      "source_id": "wiki-som",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "natural-everest",
+      "predicate": "located_in",
+      "target_entity_id": "NPL",
+      "source_id": "wiki-mount-everest",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "natural-everest",
+      "predicate": "located_in",
+      "target_entity_id": "CHN",
+      "source_id": "wiki-mount-everest",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "natural-amazon",
+      "predicate": "located_in",
+      "target_entity_id": "BRA",
+      "source_id": "wiki-amazon-rainforest",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "natural-amazon",
+      "predicate": "has_species",
+      "target_entity_id": "species-jaguar",
+      "source_id": "wiki-amazon-rainforest",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "heritage-stonehenge",
+      "predicate": "located_in",
+      "target_entity_id": "place-wiltshire",
+      "source_id": "wiki-stonehenge",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "heritage-stonehenge",
+      "predicate": "made_of",
+      "target_entity_id": "material-sarsen",
+      "source_id": "wiki-stonehenge",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "heritage-giza",
+      "predicate": "located_in",
+      "target_entity_id": "place-giza",
+      "source_id": "wiki-great-pyramid-of-giza",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "heritage-giza",
+      "predicate": "made_of",
+      "target_entity_id": "material-limestone",
+      "source_id": "wiki-great-pyramid-of-giza",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "heritage-giza",
+      "predicate": "built_for",
+      "target_entity_id": "person-khufu",
+      "source_id": "wiki-great-pyramid-of-giza",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "tech-transistor",
+      "predicate": "invented_by",
+      "target_entity_id": "person-bardeen",
+      "source_id": "wiki-transistor",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "tech-transistor",
+      "predicate": "invented_by",
+      "target_entity_id": "person-brattain",
+      "source_id": "wiki-transistor",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "tech-transistor",
+      "predicate": "invented_by",
+      "target_entity_id": "person-shockley",
+      "source_id": "wiki-transistor",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "verified"
+    },
+    {
+      "source_entity_id": "vehicle-rv-investigator",
+      "predicate": "operated_by",
+      "target_entity_id": "org-csiro",
+      "source_id": "csiro-rv-investigator-specs",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "official_source_pending"
+    },
+    {
+      "source_entity_id": "vehicle-rv-investigator",
+      "predicate": "constructed_by",
+      "target_entity_id": "org-sembawang",
+      "source_id": "csiro-rv-investigator-specs",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "official_source_pending"
+    },
+    {
+      "source_entity_id": "vehicle-rv-investigator",
+      "predicate": "built_in",
+      "target_entity_id": "place-singapore",
+      "source_id": "csiro-rv-investigator-specs",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "official_source_pending"
+    },
+    {
+      "source_entity_id": "vehicle-rv-investigator",
+      "predicate": "powered_by",
+      "target_entity_id": "tech-diesel-electric",
+      "source_id": "csiro-rv-investigator-specs",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "official_source_pending"
+    },
+    {
+      "source_entity_id": "vehicle-rv-investigator",
+      "predicate": "illustrative_location",
+      "target_entity_id": "place-pacific",
+      "source_id": "original-demo",
+      "valid_from": null,
+      "valid_to": null,
+      "verification_status": "illustrative"
+    }
+  ],
+  "locations": [
+    {
+      "entity_id": "vehicle-rv-investigator",
+      "latitude": -12.0,
+      "longitude": -145.0,
+      "label": "Tichý oceán — ilustrativní ukázková poloha",
+      "status": "illustrative",
+      "source_id": "original-demo"
+    }
+  ],
+  "discoveries": [
+    {
+      "id": "discovery-eiffel",
+      "entity_id": "building-eiffel",
+      "place_id": "FRA",
+      "title": "Eiffelova věž",
+      "summary": "Ocelová věž v Paříži a symbol města."
+    },
+    {
+      "id": "discovery-charles-bridge",
+      "entity_id": "infrastructure-charles-bridge",
+      "place_id": "CZE",
+      "title": "Karlův most",
+      "summary": "Historický kamenný most spojující břehy Vltavy."
+    },
+    {
+      "id": "discovery-titanic",
+      "entity_id": "vehicle-titanic",
+      "place_id": "GBR",
+      "title": "RMS Titanic",
+      "summary": "Příběh parníku postaveného v Belfastu."
+    },
+    {
+      "id": "discovery-cutty-sark",
+      "entity_id": "vehicle-cutty-sark",
+      "place_id": "GBR",
+      "title": "Cutty Sark",
+      "summary": "Čajová klipr z éry plachetnic."
+    },
+    {
+      "id": "discovery-concorde",
+      "entity_id": "vehicle-concorde",
+      "place_id": "FRA",
+      "title": "Concorde",
+      "summary": "Nadzvukový letoun a jeho motor Olympus 593."
+    },
+    {
+      "id": "discovery-shinkansen",
+      "entity_id": "vehicle-shinkansen",
+      "place_id": "JPN",
+      "title": "Shinkansen",
+      "summary": "Vysokorychlostní železnice a elektrický pohon."
+    },
+    {
+      "id": "discovery-burj",
+      "entity_id": "building-burj",
+      "place_id": "ARE",
+      "title": "Burdž Chalífa",
+      "summary": "Výšková stavba a její architekti."
+    },
+    {
+      "id": "discovery-everest",
+      "entity_id": "natural-everest",
+      "place_id": "NPL",
+      "title": "Mount Everest",
+      "summary": "Hora na hranici Nepálu a Číny."
+    },
+    {
+      "id": "discovery-amazon",
+      "entity_id": "natural-amazon",
+      "place_id": "BRA",
+      "title": "Amazonie",
+      "summary": "Prales, jeho druhy a ekosystém."
+    },
+    {
+      "id": "discovery-stonehenge",
+      "entity_id": "heritage-stonehenge",
+      "place_id": "GBR",
+      "title": "Stonehenge",
+      "summary": "Prehistorická památka a sarsenový kámen."
+    },
+    {
+      "id": "discovery-giza",
+      "entity_id": "heritage-giza",
+      "place_id": "EGY",
+      "title": "Velká pyramida v Gíze",
+      "summary": "Stavba, materiál a faraon Chufu."
+    },
+    {
+      "id": "discovery-transistor",
+      "entity_id": "tech-transistor",
+      "place_id": "USA",
+      "title": "Tranzistor",
+      "summary": "Vynález a lidé za polovodičovou technologií."
+    },
+    {
+      "id": "discovery-rv-investigator",
+      "entity_id": "vehicle-rv-investigator",
+      "place_id": null,
+      "title": "RV Investigator",
+      "summary": "První kompletní příběh: konstrukce, diesel-elektrický pohon a oficiální video."
+    }
+  ],
+  "media_assets": [
+    {
+      "id": "media-demo-video",
+      "kind": "video",
+      "uri": "",
+      "title": "Ukázkové lokální video",
+      "creator": "Exploratory World",
+      "source": {
+        "id": "original-demo",
+        "title": "Original Exploratory World demo media",
+        "url": "https://github.com/cybershaman666/exploratory-world",
+        "license_id": "cc0"
+      },
+      "license_id": "cc0",
+      "local_path": "resources/media/demo.mp4",
+      "offline_allowed": true,
+      "redistribution_allowed": true
+    },
+    {
+      "id": "media-demo-audio",
+      "kind": "audio",
+      "uri": "",
+      "title": "Ukázková zvuková ukázka",
+      "creator": "Exploratory World",
+      "source": {
+        "id": "original-demo",
+        "title": "Original Exploratory World demo media",
+        "url": "https://github.com/cybershaman666/exploratory-world",
+        "license_id": "cc0"
+      },
+      "license_id": "cc0",
+      "local_path": "resources/media/demo-tone.wav",
+      "offline_allowed": true,
+      "redistribution_allowed": true
+    },
+    {
+      "id": "media-demo-image",
+      "kind": "image",
+      "uri": "",
+      "title": "Ukázkový obrázek",
+      "creator": "Exploratory World",
+      "source": {
+        "id": "original-demo",
+        "title": "Original Exploratory World demo media",
+        "url": "https://github.com/cybershaman666/exploratory-world",
+        "license_id": "cc0"
+      },
+      "license_id": "cc0",
+      "local_path": "resources/media/demo-image.png",
+      "offline_allowed": true,
+      "redistribution_allowed": true
+    },
+    {
+      "id": "media-csiro-investigator-video",
+      "kind": "video",
+      "uri": "https://www.youtube.com/embed/Z58Arp5q3Hs",
+      "title": "RV Investigator complete time-lapse — oficiální video CSIRO",
+      "creator": "CSIRO",
+      "source": {
+        "id": "csiro-investigator-video",
+        "title": "RV Investigator complete time-lapse video! — CSIROscope",
+        "url": "https://blog.csiro.au/rv-investigator-complete-time-lapse-video/",
+        "license_id": "csiro-reference"
+      },
+      "license_id": "youtube-official-embed",
+      "local_path": null,
+      "offline_allowed": false,
+      "redistribution_allowed": false
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-titanic",
+      "entity_id": "vehicle-titanic",
+      "title": "RMS Titanic — multimediální příběh",
+      "language": "cs"
+    },
+    {
+      "id": "doc-charles-bridge",
+      "entity_id": "infrastructure-charles-bridge",
+      "title": "Karlův most — multimediální příběh",
+      "language": "cs"
+    },
+    {
+      "id": "doc-eiffel",
+      "entity_id": "building-eiffel",
+      "title": "Eiffelova věž — multimediální příběh",
+      "language": "cs"
+    },
+    {
+      "id": "doc-rv-investigator",
+      "entity_id": "vehicle-rv-investigator",
+      "title": "RV Investigator — konstrukce, pohon a video",
+      "language": "cs"
+    }
+  ],
+  "content_blocks": [
+    {
+      "id": "block-titanic-heading",
+      "document_id": "doc-titanic",
+      "position": 1,
+      "kind": "heading",
+      "title": "RMS Titanic",
+      "body_text": null,
+      "media_id": null,
+      "entity_id": null,
+      "config_json": "{}"
+    },
+    {
+      "id": "block-titanic-paragraph",
+      "document_id": "doc-titanic",
+      "position": 2,
+      "kind": "paragraph",
+      "title": null,
+      "body_text": "Britský osobní parník, který se potopil 15. dubna 1912. Následující bloky ukazují technické údaje, mapu, média a související entity.",
+      "media_id": null,
+      "entity_id": null,
+      "config_json": "{}"
+    },
+    {
+      "id": "block-titanic-specs",
+      "document_id": "doc-titanic",
+      "position": 3,
+      "kind": "technical_specs",
+      "title": "Technické parametry",
+      "body_text": null,
+      "media_id": null,
+      "entity_id": "vehicle-titanic",
+      "config_json": "{}"
+    },
+    {
+      "id": "block-titanic-map",
+      "document_id": "doc-titanic",
+      "position": 4,
+      "kind": "map",
+      "title": "Místo a událost",
+      "body_text": null,
+      "media_id": null,
+      "entity_id": "place-atlantic",
+      "config_json": "{\"note\": \"Potopení 15. dubna 1912\"}"
+    },
+    {
+      "id": "block-titanic-video",
+      "document_id": "doc-titanic",
+      "position": 5,
+      "kind": "video_local",
+      "title": "Ukázkové lokální video",
+      "body_text": null,
+      "media_id": "media-demo-video",
+      "entity_id": null,
+      "config_json": "{}"
+    },
+    {
+      "id": "block-titanic-audio",
+      "document_id": "doc-titanic",
+      "position": 6,
+      "kind": "audio_local",
+      "title": "Ukázková zvuková ukázka",
+      "body_text": null,
+      "media_id": "media-demo-audio",
+      "entity_id": null,
+      "config_json": "{}"
+    },
+    {
+      "id": "block-titanic-gallery",
+      "document_id": "doc-titanic",
+      "position": 7,
+      "kind": "image_gallery",
+      "title": "Ukázková galerie",
+      "body_text": null,
+      "media_id": "media-demo-image",
+      "entity_id": null,
+      "config_json": "{}"
+    },
+    {
+      "id": "block-titanic-related",
+      "document_id": "doc-titanic",
+      "position": 8,
+      "kind": "related_entities",
+      "title": "Související entity",
+      "body_text": null,
+      "media_id": null,
+      "entity_id": "vehicle-titanic",
+      "config_json": "{}"
+    },
+    {
+      "id": "block-titanic-source",
+      "document_id": "doc-titanic",
+      "position": 9,
+      "kind": "source_credit",
+      "title": null,
+      "body_text": "Zdroj textu: Wikipedia / CC BY-SA 4.0. Demo média: CC0.",
+      "media_id": null,
+      "entity_id": null,
+      "config_json": "{}"
+    },
+    {
+      "id": "block-bridge-heading",
+      "document_id": "doc-charles-bridge",
+      "position": 1,
+      "kind": "heading",
+      "title": "Karlův most",
+      "body_text": null,
+      "media_id": null,
+      "entity_id": null,
+      "config_json": "{}"
+    },
+    {
+      "id": "block-bridge-paragraph",
+      "document_id": "doc-charles-bridge",
+      "position": 2,
+      "kind": "paragraph",
+      "title": null,
+      "body_text": "Historický kamenný most v Praze. Entitu lze otevřít přímo z textu i z mapy.",
+      "media_id": null,
+      "entity_id": null,
+      "config_json": "{}"
+    },
+    {
+      "id": "block-bridge-specs",
+      "document_id": "doc-charles-bridge",
+      "position": 3,
+      "kind": "technical_specs",
+      "title": "Technické parametry",
+      "body_text": null,
+      "media_id": null,
+      "entity_id": "infrastructure-charles-bridge",
+      "config_json": "{}"
+    },
+    {
+      "id": "block-bridge-reference",
+      "document_id": "doc-charles-bridge",
+      "position": 4,
+      "kind": "entity_reference",
+      "title": "Praha",
+      "body_text": null,
+      "media_id": null,
+      "entity_id": "place-prague",
+      "config_json": "{}"
+    },
+    {
+      "id": "block-bridge-source",
+      "document_id": "doc-charles-bridge",
+      "position": 5,
+      "kind": "source_credit",
+      "title": null,
+      "body_text": "Zdroj: Wikipedia / CC BY-SA 4.0.",
+      "media_id": null,
+      "entity_id": null,
+      "config_json": "{}"
+    },
+    {
+      "id": "block-eiffel-heading",
+      "document_id": "doc-eiffel",
+      "position": 1,
+      "kind": "heading",
+      "title": "Eiffelova věž",
+      "body_text": null,
+      "media_id": null,
+      "entity_id": null,
+      "config_json": "{}"
+    },
+    {
+      "id": "block-eiffel-paragraph",
+      "document_id": "doc-eiffel",
+      "position": 2,
+      "kind": "paragraph",
+      "title": null,
+      "body_text": "Ocelová věž v Paříži dokončená v roce 1889.",
+      "media_id": null,
+      "entity_id": null,
+      "config_json": "{}"
+    },
+    {
+      "id": "block-eiffel-map",
+      "document_id": "doc-eiffel",
+      "position": 3,
+      "kind": "map",
+      "title": "Paříž",
+      "body_text": null,
+      "media_id": null,
+      "entity_id": "place-paris",
+      "config_json": "{}"
+    },
+    {
+      "id": "block-eiffel-related",
+      "document_id": "doc-eiffel",
+      "position": 4,
+      "kind": "related_entities",
+      "title": "Související entity",
+      "body_text": null,
+      "media_id": null,
+      "entity_id": "building-eiffel",
+      "config_json": "{}"
+    },
+    {
+      "id": "block-eiffel-source",
+      "document_id": "doc-eiffel",
+      "position": 5,
+      "kind": "source_credit",
+      "title": null,
+      "body_text": "Zdroj: Wikipedia / CC BY-SA 4.0.",
+      "media_id": null,
+      "entity_id": null,
+      "config_json": "{}"
+    },
+    {
+      "id": "block-investigator-heading",
+      "document_id": "doc-rv-investigator",
+      "position": 1,
+      "kind": "heading",
+      "title": "RV Investigator",
+      "body_text": null,
+      "media_id": null,
+      "entity_id": null,
+      "config_json": "{}"
+    },
+    {
+      "id": "block-investigator-intro",
+      "document_id": "doc-rv-investigator",
+      "position": 2,
+      "kind": "paragraph",
+      "title": null,
+      "body_text": "Australská výzkumná loď CSIRO. Tento první kompletní příběh vede od konstrukce a pohonu k oficiálnímu videu z stavby.",
+      "media_id": null,
+      "entity_id": null,
+      "config_json": "{}"
+    },
+    {
+      "id": "block-investigator-specs",
+      "document_id": "doc-rv-investigator",
+      "position": 3,
+      "kind": "technical_specs",
+      "title": "Technické parametry",
+      "body_text": null,
+      "media_id": null,
+      "entity_id": "vehicle-rv-investigator",
+      "config_json": "{}"
+    },
+    {
+      "id": "block-investigator-operator",
+      "document_id": "doc-rv-investigator",
+      "position": 4,
+      "kind": "entity_reference",
+      "title": "Provozovatel",
+      "body_text": null,
+      "media_id": null,
+      "entity_id": "org-csiro",
+      "config_json": "{}"
+    },
+    {
+      "id": "block-investigator-builder",
+      "document_id": "doc-rv-investigator",
+      "position": 5,
+      "kind": "entity_reference",
+      "title": "Místo stavby",
+      "body_text": null,
+      "media_id": null,
+      "entity_id": "org-sembawang",
+      "config_json": "{}"
+    },
+    {
+      "id": "block-investigator-map",
+      "document_id": "doc-rv-investigator",
+      "position": 6,
+      "kind": "map",
+      "title": "Ukázková poloha na globu",
+      "body_text": null,
+      "media_id": null,
+      "entity_id": "place-pacific",
+      "config_json": "{\"note\": \"Ilustrativní demonstrace, ne aktuální poloha lodi\"}"
+    },
+    {
+      "id": "block-investigator-video",
+      "document_id": "doc-rv-investigator",
+      "position": 7,
+      "kind": "video_embed",
+      "title": "Stavba lodi — oficiální time-lapse CSIRO",
+      "body_text": null,
+      "media_id": "media-csiro-investigator-video",
+      "entity_id": null,
+      "config_json": "{}"
+    },
+    {
+      "id": "block-investigator-principle",
+      "document_id": "doc-rv-investigator",
+      "position": 8,
+      "kind": "fact",
+      "title": "Princip pohonu",
+      "body_text": "Zjednodušeně: dieselové motory pohánějí generátory, elektrická energie napájí pohonný systém a dva pevné lodní šrouby. Přesné zapojení je popsáno v oficiální specifikaci.",
+      "media_id": null,
+      "entity_id": null,
+      "config_json": "{}"
+    },
+    {
+      "id": "block-investigator-technology",
+      "document_id": "doc-rv-investigator",
+      "position": 9,
+      "kind": "entity_reference",
+      "title": "Otevřít technologii",
+      "body_text": null,
+      "media_id": null,
+      "entity_id": "tech-diesel-electric",
+      "config_json": "{}"
+    },
+    {
+      "id": "block-investigator-related",
+      "document_id": "doc-rv-investigator",
+      "position": 10,
+      "kind": "related_entities",
+      "title": "Související entity",
+      "body_text": null,
+      "media_id": null,
+      "entity_id": "vehicle-rv-investigator",
+      "config_json": "{}"
+    },
+    {
+      "id": "block-investigator-source",
+      "document_id": "doc-rv-investigator",
+      "position": 11,
+      "kind": "source_credit",
+      "title": null,
+      "body_text": "Technické údaje: oficiální specifikace CSIRO; hodnoty zatím nesou stav official_source_pending, protože přímé otevření stránky bylo v tomto prostředí blokováno. Video: oficiální YouTube embed CSIRO, online bez offline kopie. Poloha na globu je pouze ilustrativní ukázka.",
+      "media_id": null,
+      "entity_id": null,
+      "config_json": "{}"
+    }
+  ],
+  "entity_media": [
+    {
+      "entity_id": "vehicle-titanic",
+      "media_id": "media-demo-image",
+      "role": "demo_manufacturer",
+      "hotspot_json": {
+        "x": 0.35,
+        "y": 0.45,
+        "target_entity_id": "org-harland-wolff",
+        "label": "Demo: výrobce"
+      }
+    },
+    {
+      "entity_id": "vehicle-titanic",
+      "media_id": "media-demo-image",
+      "role": "demo_location",
+      "hotspot_json": {
+        "x": 0.65,
+        "y": 0.55,
+        "target_entity_id": "place-atlantic",
+        "label": "Demo: místo události"
+      }
+    }
+  ]
+}

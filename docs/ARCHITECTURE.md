@@ -12,7 +12,7 @@
 
 ## Moduly
 
-- `globe`: vykreslení glóbu, rotace, zoom a výběr místa.
+- `globe`: projekce, rotace, logaritmický zoom, focus entity a výběr místa.
 - `geography`: země, regiony, místa, hranice a geometrie.
 - `entities`: jednotná identita míst, věcí, technologií, lidí a organizací.
 - `knowledge_graph`: typované vztahy, tvrzení, časová platnost a provenience.
@@ -28,8 +28,9 @@
 ## Aktuální workspace
 
 ```text
-app/                 GTK desktop shell, projekce a OpenGL renderer
+app/                 GTK shell, globus, discovery, inspektor a multimediální renderer
 crates/ew-core/      geografická data a doménová logika bez UI závislostí
+crates/ew-storage/   SQLite schéma, seed import a dotazy na znalostní graf
 ```
 
-Rozdělení do dalších crates má smysl až po ustálení hranic modulů. Pro MVP lze moduly ponechat v jednom workspace.
+Discovery panel a `ContentRenderer` volají pouze rozhraní `ew-storage`; SQL zůstává mimo GTK. Seed obsahuje lokální geometrie Natural Earth, kurátorované entity se zdroji, licencemi, atributy, typovanými vztahy, multimediální dokumenty a `entity_media` hotspoty s relativními souřadnicemi a cílovými entitami. Tabulka `entity_locations` umožňuje umístit objev na globu i mimo polygony států; stav `illustrative` odděluje ukázkovou polohu od skutečné polohy objektu. Kliknutí na discovery předá entitu focus handleru, který použije přímé souřadnice nebo zemi z discovery záznamu. Globe renderer používá vloženou equirectangular Natural Earth texturu s mipmapingem; nepoužívá plošné trojúhelníky států, takže se na povrchu neobjevují facetované barvy. Lokální média používají GTK media widgety s GStreamer backendem. Blok `video_embed` používá WebKitGTK 6 pro oficiální online přehrávače a nikdy nevytváří offline kopii. Externí poskytovatelé navážou ve fázi 4.
